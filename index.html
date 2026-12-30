@@ -47,9 +47,11 @@
       }
     </style>
     <script>
-      // Contenuti aggiornati il 30/12/2026: una sola volta per browser, scarta la copia vecchia salvata in locale.
+      // Contenuti aggiornati il 30/12/2026: una sola volta per browser, mette da parte la copia vecchia salvata in locale.
       try {
         if (localStorage.getItem('portfolioData_reset') !== '2026-12-30') {
+          var oldData = localStorage.getItem('portfolioData_v25_hosting');
+          if (oldData !== null) localStorage.setItem('portfolioData_v25_backup', oldData);
           localStorage.removeItem('portfolioData_v25_hosting');
           localStorage.setItem('portfolioData_reset', '2026-12-30');
         }
