@@ -46,6 +46,15 @@
         to { opacity: 1; transform: translateY(0); }
       }
     </style>
+    <script>
+      // Contenuti aggiornati il 30/12/2026: una sola volta per browser, scarta la copia vecchia salvata in locale.
+      try {
+        if (localStorage.getItem('portfolioData_reset') !== '2026-12-30') {
+          localStorage.removeItem('portfolioData_v25_hosting');
+          localStorage.setItem('portfolioData_reset', '2026-12-30');
+        }
+      } catch (e) {}
+    </script>
   <script type="module" crossorigin src="./assets/index-kfnbdwH3-v2.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D9pGkkWF.css">
 </head>
