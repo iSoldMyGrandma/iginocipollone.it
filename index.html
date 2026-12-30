@@ -47,17 +47,22 @@
       }
     </style>
     <script>
-      // Contenuti aggiornati il 30/12/2026: una sola volta per browser, mette da parte la copia vecchia salvata in locale.
+      // A ogni cambio di testi aggiornare CONTENT_VERSION: una sola volta per browser e per versione,
+      // la copia dei contenuti salvata in locale viene tolta, cosi il sito carica i testi pubblicati.
+      // La prima copia trovata resta in portfolioData_v25_backup.
       try {
-        if (localStorage.getItem('portfolioData_reset') !== '2026-12-30') {
+        var CONTENT_VERSION = '2026-12-30-2';
+        if (localStorage.getItem('portfolioData_reset') !== CONTENT_VERSION) {
           var oldData = localStorage.getItem('portfolioData_v25_hosting');
-          if (oldData !== null) localStorage.setItem('portfolioData_v25_backup', oldData);
+          if (oldData !== null && localStorage.getItem('portfolioData_v25_backup') === null) {
+            localStorage.setItem('portfolioData_v25_backup', oldData);
+          }
           localStorage.removeItem('portfolioData_v25_hosting');
-          localStorage.setItem('portfolioData_reset', '2026-12-30');
+          localStorage.setItem('portfolioData_reset', CONTENT_VERSION);
         }
       } catch (e) {}
     </script>
-  <script type="module" crossorigin src="./assets/index-kfnbdwH3-v2.js"></script>
+  <script type="module" crossorigin src="./assets/index-kfnbdwH3-v3.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D9pGkkWF.css">
 </head>
   <body class="bg-slate-950 text-slate-900 antialiased">
