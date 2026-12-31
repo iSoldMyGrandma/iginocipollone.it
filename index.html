@@ -62,6 +62,23 @@
         }
       } catch (e) {}
     </script>
+    <script>
+      // Il pulsante "Scarica CV" nel file del codice punta ancora a un file di Google Drive che non esiste piu.
+      // Finche quell'indirizzo non viene cambiato li (cvUrl), qui il collegamento viene portato
+      // sul PDF pubblicato accanto al sito: CV-Igino-Cipollone.pdf.
+      (function () {
+        var OLD_ID = '18GX1AwAGEa4vFpp5WlR5CzaSby7x1BxC';
+        var NEW_URL = '/CV-Igino-Cipollone.pdf';
+        function fix() {
+          var links = document.querySelectorAll('a[href*="' + OLD_ID + '"]');
+          for (var i = 0; i < links.length; i++) { links[i].setAttribute('href', NEW_URL); }
+        }
+        try {
+          new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+          document.addEventListener('DOMContentLoaded', fix);
+        } catch (e) {}
+      })();
+    </script>
   <script type="module" crossorigin src="./assets/index-kfnbdwH3-v3.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D9pGkkWF.css">
 </head>
